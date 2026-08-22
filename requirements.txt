@@ -1,0 +1,17 @@
+numpy
+pydantic>=2.0
+pydantic-settings
+httpx
+websockets
+faiss-cpu
+rank-bm25
+pyarrow
+sentence-transformers
+transformers
+langid
+gradio
+huggingface_hub
+fastapi
+uvicorn[standard]
+python-dotenv
+rich

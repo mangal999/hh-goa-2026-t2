@@ -1,0 +1,31 @@
+# Env / secrets
+.env
+.env.*
+!.env.example
+secrets
+secrets.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Data / indexes
+data/index/
+data/raw/
+*.faiss
+*.pickle
+
+# Notebooks / build artifacts
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
