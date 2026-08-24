@@ -7,7 +7,7 @@ GROQ_BASE = "https://api.groq.com/openai/v1"
 SARVAM_BASE = "https://api.sarvam.ai/v1"
 
 GROQ_MODELS = ["meta-llama/llama-4-scout-17b-16e-instruct", "llama-3.1-8b-instant"]
-SARVAM_MODELS = ["sarvam-30b", "sarvam-105b"]
+SARVAM_MODELS = ["sarvam-105b", "sarvam-30b"]
 
 
 def build_gateway(settings: Settings | None = None) -> LLMGateway:

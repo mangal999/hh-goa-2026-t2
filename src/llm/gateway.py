@@ -11,8 +11,12 @@ import httpx
 _JSON_BLOCK_RE = re.compile(r"\{.*\}", re.DOTALL)
 
 
-def parse_json(text: str) -> Optional[dict[str, Any]]:
-    text = text.strip()
+def parse_json(text: str | None) -> Optional[dict[str, Any]]:
+    if text is None:
+        return None
+    text = str(text).strip()
+    if not text:
+        return None
     try:
         return json.loads(text)
     except json.JSONDecodeError:
@@ -65,7 +69,10 @@ class LLMGateway:
         headers = {"Authorization": f"Bearer {provider.api_key}", "Content-Type": "application/json"}
         url = f"{provider.base_url}/chat/completions"
         client = self._get_client(provider)
-        resp = client.post(url, headers=headers, json=payload)
+        try:
+            resp = client.post(url, headers=headers, json=payload)
+        except (httpx.TimeoutException, httpx.NetworkError, httpx.HTTPError) as e:
+            raise LLMError(f"network_error:{provider.name}:{type(e).__name__}:{e}") from e
         if resp.status_code == 429:
             retry_after = float(resp.headers.get("retry-after", 1.0))
             raise LLMError(f"rate_limited:{provider.name}:{retry_after}")

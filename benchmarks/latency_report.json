@@ -1,0 +1,122 @@
+{
+  "n": 10,
+  "warmup": 2,
+  "total_ms": {
+    "p50": 43.37,
+    "p70": 47.86,
+    "p90": 56.98,
+    "p95": 56.98,
+    "p99": 56.98,
+    "p100": 56.98
+  },
+  "post_stt_total_ms": {
+    "p50": 43.31,
+    "p70": 47.78,
+    "p90": 56.91,
+    "p95": 56.91,
+    "p99": 56.91,
+    "p100": 56.91
+  },
+  "stages_ms": {
+    "normalize_ms": {
+      "p50": 0.03,
+      "p70": 0.04,
+      "p90": 0.07,
+      "p95": 0.07,
+      "p99": 0.07,
+      "p100": 0.07
+    },
+    "input_guard_ms": {
+      "p50": 0.04,
+      "p70": 0.05,
+      "p90": 0.06,
+      "p95": 0.06,
+      "p99": 0.06,
+      "p100": 0.06
+    },
+    "language_ms": {
+      "p50": 0.0,
+      "p70": 0.0,
+      "p90": 0.01,
+      "p95": 0.01,
+      "p99": 0.01,
+      "p100": 0.01
+    },
+    "embed_ms": {
+      "p50": 40.39,
+      "p70": 41.35,
+      "p90": 44.87,
+      "p95": 44.87,
+      "p99": 44.87,
+      "p100": 44.87
+    },
+    "vector_ms": {
+      "p50": 0.0,
+      "p70": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p100": 0.0
+    },
+    "retrieve_ms": {
+      "p50": 3.61,
+      "p70": 8.09,
+      "p90": 12.26,
+      "p95": 12.26,
+      "p99": 12.26,
+      "p100": 12.26
+    },
+    "fusion_ms": {
+      "p50": 0.16,
+      "p70": 0.16,
+      "p90": 0.17,
+      "p95": 0.17,
+      "p99": 0.17,
+      "p100": 0.17
+    },
+    "answer_ms": {
+      "p50": 0.03,
+      "p70": 0.03,
+      "p90": 0.05,
+      "p95": 0.05,
+      "p99": 0.05,
+      "p100": 0.05
+    },
+    "grounding_ms": {
+      "p50": 0.15,
+      "p70": 0.18,
+      "p90": 0.31,
+      "p95": 0.31,
+      "p99": 0.31,
+      "p100": 0.31
+    },
+    "post_stt_total_ms": {
+      "p50": 43.31,
+      "p70": 47.78,
+      "p90": 56.91,
+      "p95": 56.91,
+      "p99": 56.91,
+      "p100": 56.91
+    }
+  },
+  "refused": 0,
+  "refusal_rate": 0.0,
+  "grounded_rate": 1.0,
+  "hardware": {
+    "cpu": "x86_64",
+    "system": "Linux",
+    "release": "6.8.0-137-generic",
+    "python": "3.12.3"
+  },
+  "config": {
+    "retrieval_top_k": 5,
+    "rag_mode": "extractive",
+    "use_llm": false,
+    "bm25_enabled": true,
+    "parallel_retrieval": true,
+    "embedding_cache_size": 2048,
+    "embed_model": "intfloat/multilingual-e5-small",
+    "languages": "hi,en"
+  },
+  "measuring": "post_STT RAG loop (embed + retrieve + grounding + answer). STT measured separately as stt_ms if voice queries."
+}

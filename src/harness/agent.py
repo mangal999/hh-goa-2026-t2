@@ -176,9 +176,7 @@ class RAGAgent:
                 answer = text
         # confidence: normalize RRF score to 0-1 via sigmoid-ish; dense high => 0.9
         # For extractive, confidence = min(0.95, 0.5 + score)
-        conf = min(0.95, max(0.4, top1 * 0.9))  # top1 is raw cosine from FAISS, not RRF
-
-        # conf = min(0.95, max(0.4, 0.5 + float(top.score) * 0.5))
+        conf = min(0.95, max(0.4, 0.5 + float(top.score) * 0.5))
         # If single source and high score, higher confidence
         return answer, conf
 
