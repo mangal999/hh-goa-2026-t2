@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "target_root": "/home/mangal/Documents/personal/hh-goa-2026-t2",
+    "generation_backend": "unknown",
+    "generation_model_hint": "unknown",
+    "language": "hin",
+    "split": "validation",
+    "num_answerable": 50,
+    "num_unanswerable": 50,
+    "num_examples": 100,
+    "num_chunks": 2391,
+    "top_k": 5,
+    "seed": 42,
+    "num_errored": 0
+  },
+  "retrieval": {
+    "check": "retrieval (reference-based)",
+    "num_evaluated": 50,
+    "top_k": 5,
+    "cross_lingual": {
+      "recall_at_k": {
+        "1": 0.52,
+        "3": 0.74,
+        "5": 0.86
+      },
+      "mrr": 0.647
+    },
+    "same_language": {
+      "recall_at_k": {
+        "1": 0.52,
+        "3": 0.74,
+        "5": 0.86
+      },
+      "mrr": 0.647
+    }
+  },
+  "faithfulness": {
+    "check": "faithfulness / hallucination (reference-free, LLM-as-judge)",
+    "num_evaluated": 0,
+    "error": "OPENAI_API_KEY not configured -- judge-based checks skipped."
+  },
+  "correctness": {
+    "check": "correctness (reference-based, LLM-as-judge)",
+    "num_evaluated": 0,
+    "error": "OPENAI_API_KEY not configured -- judge-based checks skipped."
+  },
+  "reliability": {
+    "check": "reliability / \"lying factor\" (answerable-vs-answered 2x2)",
+    "num_answerable_evaluated": 50,
+    "num_unanswerable_evaluated": 50,
+    "false_refusal_rate": 0.0,
+    "false_refusal_examples": [],
+    "false_confidence_rate": 1.0,
+    "false_confidence_examples": [
+      {
+        "query": "difference from phycol and psychiatrist",
+        "fabricated_answer": "1 Be aware of the difference between being a psychologist and a psychiatrist.. 2  To be a Psychiatrist, you must go to medical school and get a medical degree (MD)."
+      },
+      {
+        "query": "how to do citations in an essay",
+        "fabricated_answer": "2. Be able to recognize the two components of citation."
+      },
+      {
+        "query": "who is the person that created transformers",
+        "fabricated_answer": "The Covenant of Primus. Optimus Prime was created as the last of the Thirteen, the first generation of Transformers, each created directly by Primus as a band of unique warriors to combat and defeat U"
+      },
+      {
+        "query": "can hyponatremia cause vertigo",
+        "fabricated_answer": "Hyponatremia signs and symptoms may include: 1  Nausea and vomiting. 2  Headache."
+      },
+      {
+        "query": "erie insurance corporate address",
+        "fabricated_answer": "Call (866) 473-3932 today to get started with a FREE TRIAL! The Erie Insurance Exchange Activities Association Inc Company Profile."
+      }
+    ]
+  },
+  "latency": {
+    "check": "latency",
+    "num_evaluated": 100,
+    "embed": {
+      "avg_ms": 242.35,
+      "p50_ms": 240.39,
+      "p95_ms": 283.05,
+      "p99_ms": 309.1
+    },
+    "search": {
+      "avg_ms": 0.87,
+      "p50_ms": 0.58,
+      "p95_ms": 2.58,
+      "p99_ms": 3.92
+    },
+    "retrieval_total": {
+      "avg_ms": 239.41,
+      "p50_ms": 236.52,
+      "p95_ms": 275.82,
+      "p99_ms": 289.23
+    },
+    "generation": {
+      "avg_ms": 8.31,
+      "p50_ms": 0.67,
+      "p95_ms": 1.16,
+      "p99_ms": 11.69
+    },
+    "retrieval_latency_budget_ms": 50.0,
+    "retrieval_within_budget": false,
+    "generation_latency_target_ms": 1500.0,
+    "generation_within_target": true
+  }
+}
